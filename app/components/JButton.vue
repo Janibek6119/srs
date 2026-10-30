@@ -9,6 +9,7 @@
       'j-button--info': theme === 'info',
       'j-button--warning': theme === 'warning',
       'j-button--error': theme === 'error',
+      'j-button--colorless': theme === 'colorless',
       'j-button--size-small': size === 'small',
       'j-button--size-default': size === 'default',
       'j-button--disabled-dimmed': disabledDimmed,
@@ -39,6 +40,7 @@
       'j-button--info': theme === 'info',
       'j-button--warning': theme === 'warning',
       'j-button--error': theme === 'error',
+      'j-button--colorless': theme === 'colorless',
       'j-button--size-small': size === 'small',
       'j-button--size-default': size === 'default',
       'j-button--disabled-dimmed': disabledDimmed,
@@ -71,7 +73,7 @@ export type JButtonProps = {
   disabled?: boolean;
   /** @default true */
   disabledDimmed?: boolean;
-  theme?: null | "primary" | "secondary" | "info" | "warning" | "error";
+  theme?: null | "primary" | "secondary" | "info" | "warning" | "error" | "colorless";
   to?: string;
   iconPos?: "left" | "right";
   type?: "submit" | "reset" | "button";
@@ -118,11 +120,6 @@ const onClick = (e: PointerEvent) => {
       gap: 8px;
       border-radius: 8px;
       padding: 8px 12px;
-      .j-button__icon {
-        width: var(--font-size);
-        height: var(--font-size);
-        font-size: var(--font-size);
-      }
     }
     &.j-button--size-small {
       --font-size: 12px;
@@ -130,7 +127,7 @@ const onClick = (e: PointerEvent) => {
       border-radius: 6px;
       padding: 6px 8px;
     }
-    &.j-button__icon {
+    .j-button__icon {
       width: var(--font-size);
       height: var(--font-size);
       font-size: var(--font-size);
@@ -180,6 +177,9 @@ const onClick = (e: PointerEvent) => {
     }
     &.j-button--error {
       --btn-palette: var(--color-error);
+    }
+    &.j-button--colorless {
+      --btn-palette: transparent;
     }
     &:not(.j-button--unstyled) {
       &:not(.j-button--outlined) {

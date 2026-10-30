@@ -2,6 +2,7 @@ import { DEFAULT_LOCALE, type Locale, LOCALES } from "./const";
 
 const MERGED = {
   _thisLanguage: ["🇬🇧 English", "🇪🇸 Español"],
+  spawnToasts: ["Spawn Toasts", "Generar toasts"],
   clickMe: ["Click me x{count}", "Haz clic en mí x{count}"],
   hello: ["Hello", "Hola"],
   about: ["About", "Acerca de"],
@@ -9,6 +10,7 @@ const MERGED = {
   home: ["Home", "Inicio"],
   username: ["Username", "Nombre de usuario"],
   password: ["Password", "Contraseña"],
+  submittingData: ["Submitting data: {count}", "Enviando datos: {count}"],
   dataSubmittedSuccessfully: ["Data submitted successfully: {count}", "Datos enviados con éxito: {count}"],
   common: {
     empty: ["Empty", "Vacío"],

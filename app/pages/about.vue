@@ -24,7 +24,7 @@
 </template>
 
 <script setup lang="ts">
-import { Play } from "@lucide/vue";
+import { Loader2, Play } from "@lucide/vue";
 
 const count = ref(0);
 const loading = ref(false);
@@ -36,14 +36,21 @@ const password = ref("");
 const onSubmitFake = () => {
   loading.value = true;
   const currentCount = count.value;
+  const id = toast.add({
+    type: "neutral",
+    icon: Loader2,
+    iconClass: "animate-spin",
+    title: "Submitting...",
+    text: $t("submittingData", { count: currentCount }),
+  });
   setTimeout(() => {
     loading.value = false;
-    // toast.add({
-    //   severity: "success",
-    //   summary: "Success",
-    //   detail: $t("dataSubmittedSuccessfully", { count: currentCount }),
-    //   life: 3000,
-    // });
+    toast.replace(id, {
+      title: "Success",
+      text: $t("dataSubmittedSuccessfully", { count: currentCount }),
+      type: "success",
+      life: 3000,
+    });
     count.value = 0;
   }, 1000);
 };
