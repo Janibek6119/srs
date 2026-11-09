@@ -31,6 +31,11 @@ minimumReleaseAgeExclude:
   - sass-embedded-win32-x64@1.107.0
   - sass-embedded@1.107.0
   - sass@1.107.0
+  - dotenv@18.0.10
+
+# 4.0.1 calls toLowerCase on a non-string dev host. Drop once nuxt requires a fixed CLI.
+overrides:
+  "@nuxt/cli@^4.0.1": ">=4.0.3"
 
 patchedDependencies:
   vue-i18n: patches/vue-i18n.patch
