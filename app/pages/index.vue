@@ -4,7 +4,6 @@
     <JTable :columns="cols" :rows="fmtCurrencies" striped />
     <JSelect v-model="currency" class="w-30" :options="CURRENCIES" />
     <JButton :label="$t('spawnToasts')" @click="spawnToasts" />
-    <JButton :label="$t('about')" to="/about" />
   </div>
 </template>
 

@@ -8,6 +8,11 @@
       :option-label="(locale) => $t('_thisLanguage', {}, { locale })"
       @update:model-value="$event && $i18n.setLocale($event)"
     />
+    <JButtonGroup class="mx-auto">
+      <JButton :label="$t('home')" to="/" />
+      <JButton :label="$t('about')" to="/about" />
+      <JButton :label="$t('posts')" to="/posts" />
+    </JButtonGroup>
     <slot />
   </div>
 </template>

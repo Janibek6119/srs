@@ -2,6 +2,7 @@ allowBuilds:
   "@parcel/watcher": true
   esbuild: true
   unrs-resolver: true
+  workerd: true
 
 catalog:
   "@types/node": "24" # to avoid updating it in package.json when updating pkgs

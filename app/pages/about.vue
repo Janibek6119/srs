@@ -11,7 +11,6 @@
       :loading="loading"
       @click="onSubmitFake"
     />
-    <JButton :label="$t('home')" to="/" />
     <JInput v-model="username" class="w-60" :label="$t('username')" :placeholder="$t('common.usernamePlaceholder')" />
     <JInput
       v-model="password"

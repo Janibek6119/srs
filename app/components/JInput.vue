@@ -111,6 +111,7 @@ const isActive = computed(() => props.active ?? isFocused.value);
 const inputId = useId();
 const modelValue = defineModel<string>({ required: true });
 const inputRef = useTemplateRef<HTMLInputElement>("inputRef");
+defineExpose({ inputRef });
 const passwordRevealed = ref(false);
 const showPasswordToggle = computed(() => props.type === "password" && props.showPasswordToggle);
 const resolvedType = computed(() => {

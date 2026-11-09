@@ -22,7 +22,7 @@ export default defineNuxtConfig({
   vite: {
     plugins: [tailwindcss()],
     optimizeDeps: {
-      include: ["@lucide/vue", "decimal.js"],
+      include: ["@lucide/vue", "decimal.js", "uuid"],
     },
   },
   css: ["~~/app/assets/css/main.css"],

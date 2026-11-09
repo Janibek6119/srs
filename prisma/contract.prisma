@@ -1,0 +1,6 @@
+// use prisma-8
+model Post {
+  id        Int                @id @default(autoincrement())
+  createdAt temporal.CreatedAt
+  content   String
+}

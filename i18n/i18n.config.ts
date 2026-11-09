@@ -2,10 +2,14 @@ import { DEFAULT_LOCALE, type Locale, LOCALES } from "./const";
 
 const MERGED = {
   _thisLanguage: ["🇬🇧 English", "🇪🇸 Español"],
+  ERROR: ["ERROR", "ERROR"],
+  unknownError: ["Unknown error", "Error desconocido"],
   spawnToasts: ["Spawn Toasts", "Generar toasts"],
   clickMe: ["Click me x{count}", "Haz clic en mí x{count}"],
   hello: ["Hello", "Hola"],
   about: ["About", "Acerca de"],
+  posts: ["Posts", "Publicaciones"],
+  submitPost: ["Submit Post", "Enviar publicación"],
   toggleDarkMode: ["Toggle Dark Mode", "Alternar modo oscuro"],
   home: ["Home", "Inicio"],
   username: ["Username", "Nombre de usuario"],
