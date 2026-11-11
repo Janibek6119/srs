@@ -1,4 +1,5 @@
-import Decimal from "decimal.js";
+import type Decimal from "decimal.js";
+export type MaybePromise<T> = T | Promise<T>;
 
 declare global {
   interface BigInt {

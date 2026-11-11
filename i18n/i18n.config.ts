@@ -9,6 +9,7 @@ const MERGED = {
   hello: ["Hello", "Hola"],
   about: ["About", "Acerca de"],
   posts: ["Posts", "Publicaciones"],
+  postsRpc: ["Posts (RPC)", "Publicaciones (RPC)"],
   submitPost: ["Submit Post", "Enviar publicación"],
   toggleDarkMode: ["Toggle Dark Mode", "Alternar modo oscuro"],
   home: ["Home", "Inicio"],
