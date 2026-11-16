@@ -57,6 +57,7 @@ export const rpcResponseSchema = z
   );
 
 export enum RpcErrorCode {
+  ParseError = -32700,
   InvalidRequest = -32600,
   MethodNotFound = -32601,
   InvalidParams = -32602,
@@ -64,6 +65,8 @@ export enum RpcErrorCode {
   Unauthorized = -32001,
   Forbidden = -32002,
   NotFound = -32003,
+  TooManyRequests = -32004,
+  Conflict = -32005,
 }
 
 export const rpcErrorSchema = z.object({
