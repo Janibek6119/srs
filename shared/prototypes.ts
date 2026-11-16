@@ -18,8 +18,7 @@ const splitOrders_reverse = (str: string, n = 3) => {
 };
 
 const splitOrders = (str: string, n = 3, f = n) => {
-  // eslint-disable-next-line prefer-const
-  let [integer, fraction, excess] = str.split(".");
+  const [integer, fraction, excess] = str.split(".");
   if (excess) return str;
   if (integer === undefined && fraction === undefined) return str;
   if (integer === undefined && fraction !== undefined) return splitOrders_straight(fraction, f);

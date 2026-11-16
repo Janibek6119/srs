@@ -22,8 +22,7 @@ type PathInternalTuple<TValue extends ReadonlyArray<any>, TraversedTypes> = {
   [Key in TupleKeys<TValue> & string]: `[${Key}]` | `[${Key}]${PathInternal<TValue[Key], TraversedTypes, false>}`;
 }[TupleKeys<TValue> & string];
 type PathInternalArray<TValue extends ReadonlyArray<any>, TraversedTypes> =
-  | `.${ArrayKey}`
-  | `.${ArrayKey}${PathInternal<TValue[ArrayKey], TraversedTypes, false>}`;
+  `.${ArrayKey}` | `.${ArrayKey}${PathInternal<TValue[ArrayKey], TraversedTypes, false>}`;
 type PathInternalObject<TValue, TraversedTypes, First extends boolean> = {
   [Key in keyof TValue & string]: First extends true
     ? `${Key}` | `${Key}${PathInternal<TValue[Key], TraversedTypes, false>}`
@@ -31,9 +30,7 @@ type PathInternalObject<TValue, TraversedTypes, First extends boolean> = {
 }[keyof TValue & string];
 /** Stop path recursion at class-backed leaves (see `Decimal`: huge `keyof` blows up `Path<T>` / tsserver). */
 type PathInternal<TValue, TraversedTypes, First extends boolean> = TValue extends
-  | Primitive
-  | BrowserNativeObject
-  | Decimal
+  Primitive | BrowserNativeObject | Decimal
   ? IsAny<TValue> extends true
     ? PathInternalAny
     : never
