@@ -37,6 +37,7 @@
           :theme="null"
           :class="ptClass?.toggle"
           symmetric
+          tabindex="-1"
           :aria-label="passwordRevealed ? $t('common.hidePassword') : $t('common.showPassword')"
           :title="passwordRevealed ? $t('common.hidePassword') : $t('common.showPassword')"
           :disabled="disabled"

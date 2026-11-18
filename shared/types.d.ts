@@ -1,6 +1,20 @@
 import type Decimal from "decimal.js";
+import type { PermissionKey } from "./userPermissions";
 export type MaybePromise<T> = T | Promise<T>;
-
+export type ExcludeFirstElement<T extends unknown[]> = T extends [unknown, ...infer Rest] ? Rest : never;
+declare module "nuxt/app" {
+  interface PageMeta {
+    /**
+     * - `null` - anybody allowed
+     * - `false` - only logged out users allowed
+     * - `true` - only logged in users allowed
+     * - `PermissionKey` - only logged in users allowed AND specific permission required
+     * - `undefined` is automatically replaced with `null`, so:
+     * @default null
+     */
+    permission?: PermissionKey | true | false | null | undefined;
+  }
+}
 declare global {
   interface BigInt {
     toJSON(): string;

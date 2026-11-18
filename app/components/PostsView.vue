@@ -1,17 +1,22 @@
 <script setup lang="ts">
-import { Send } from "@lucide/vue";
+import { Send, Trash2 } from "@lucide/vue";
 import type { MODELS } from "~~/shared/models";
-import { CreatePostSchema } from "~~/shared/schema";
+import { SubmitSchema } from "~~/shared/schema";
 import type { JInput } from "#components";
 
 const props = defineProps<{
-  posts: InstanceType<typeof MODELS.Post>[];
+  posts: Array<InstanceType<typeof MODELS.Post.DEEP>>;
   submit: (content: string) => Promise<unknown>;
+  delete: (id: number) => Promise<unknown>;
 }>();
+
+// defineEmits<{
+//   (e: "delete", id: number): void;
+// }>();
 
 const inputRef = useTemplateRef<InstanceType<typeof JInput>>("newPostInput");
 const newPostContent = ref("");
-const isValidInput = computed(() => CreatePostSchema.safeParse({ content: newPostContent.value }).success);
+const isValidInput = computed(() => SubmitSchema.CreatePost.safeParse({ content: newPostContent.value }).success);
 const submitting = ref(false);
 const handleSubmit = async () => {
   if (submitting.value) return;
@@ -27,6 +32,18 @@ const handleSubmit = async () => {
     nextTick(() => {
       inputRef.value?.inputRef?.focus();
     });
+  }
+};
+const deleting = reactive(new Set<number>());
+const handleDelete = async (id: number) => {
+  if (deleting.has(id)) return;
+  deleting.add(id);
+  try {
+    await props.delete(id);
+  } catch (error) {
+    console.error(error);
+  } finally {
+    deleting.delete(id);
   }
 };
 </script>
@@ -49,10 +66,23 @@ const handleSubmit = async () => {
     </JInput>
     <div v-for="post in posts" :key="post.id" class="flex-stack bg-foreground/8 gap-2 p-4">
       <div class="flex-stream justify-between text-sm opacity-50">
-        <div><NuxtTime :datetime="post.createdAt" time-style="medium" date-style="short" /></div>
-        <div>#{{ post.id }}</div>
+        <div class="flex-stream gap-2">
+          <b>{{ post.author?.username ? `@${post.author.username}` : "[anonymous]" }}</b>
+        </div>
+        <JButton
+          v-if="$user.value?.hasPermission('DELETE_POST', post.authorId)"
+          :loading="deleting.has(post.id)"
+          theme="error"
+          outlined
+          size="small"
+          :icon="Trash2"
+          @click="handleDelete(post.id)"
+        />
       </div>
       <div class="whitespace-pre-wrap">{{ post.content }}</div>
+      <div class="flex-stream justify-between text-sm opacity-50">
+        <NuxtTime :datetime="post.createdAt" time-style="medium" date-style="short" />
+      </div>
     </div>
   </div>
 </template>

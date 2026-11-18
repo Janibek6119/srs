@@ -13,7 +13,7 @@ export const useGenericHandler = <CB extends (...args: never[]) => Promise<unkno
     throwOnError?: boolean;
     /** @default undefined */
     onSuccess?: (result: Awaited<ReturnType<CB>>) => unknown | Promise<unknown>;
-  },
+  } = {},
 ) => {
   const toast = useToast();
   const { t } = useI18n();
