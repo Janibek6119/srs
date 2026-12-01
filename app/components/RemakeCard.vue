@@ -1,7 +1,7 @@
 <template>
   <div
     class="aspect-3/4 w-full cursor-pointer select-none [-webkit-tap-highlight-color:transparent] perspective-[1000px]"
-    @click="flip"
+    @click="onCardClick"
   >
     <div
       class="relative size-full transition-transform duration-200 [-webkit-transform-style:preserve-3d] transform-3d"
@@ -12,7 +12,7 @@
           [-webkit-backface-visibility:hidden] backface-hidden"
         :class="sizeClass"
       >
-        <span class="max-w-full leading-[1.2]">{{ card.word }}</span>
+        <span class="max-w-full cursor-text leading-[1.2] select-text">{{ card.word }}</span>
       </div>
       <div
         class="flex-center absolute inset-0 transform-[rotateY(180deg)] flex-col items-center justify-center gap-3
@@ -29,7 +29,7 @@
         >
           <Volume2 class="size-4" />
         </button>
-        <span class="max-w-full leading-[1.2]">{{ card.word }}</span>
+        <span class="max-w-full cursor-text leading-[1.2] select-text">{{ card.word }}</span>
         <span class="max-w-full text-[0.45em] leading-[1.2] text-[#8fd3ff]">{{ card.spell }}</span>
         <span class="max-w-full text-lg whitespace-pre-wrap text-[#ccc]">{{ card.meaning }}</span>
       </div>
@@ -55,6 +55,10 @@ const flipped = ref(false);
 watch(flipped, (value) => emit("flip", value));
 function flip() {
   flipped.value = !flipped.value;
+}
+function onCardClick() {
+  if (import.meta.client && window.getSelection()?.toString()) return;
+  flip();
 }
 function speak() {
   if (!import.meta.client || !("speechSynthesis" in window)) return;
