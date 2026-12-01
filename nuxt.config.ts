@@ -7,6 +7,9 @@ export default defineNuxtConfig({
   compatibilityDate: "2025-07-15",
   devtools: { enabled: true },
   ssr: false,
+  nitro: {
+    preset: "github_pages",
+  },
   i18n: {
     vueI18n: "i18n.config.ts",
     strategy: "no_prefix",
