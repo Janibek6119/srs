@@ -1,4 +1,3 @@
-import Decimal from "decimal.js";
 /**
  * 12345678 into 123 456 78
  */
@@ -36,39 +35,10 @@ export const extendPrototypes = () => {
       configurable: true,
       writable: true,
     });
-  if (typeof BigInt.prototype.toDecimal !== "function")
-    Object.defineProperty(BigInt.prototype, "toDecimal", {
-      value(this: bigint, decimals: number) {
-        return new Decimal(this).div(10 ** decimals);
-      },
-      configurable: true,
-      writable: true,
-    });
-  if (typeof String.prototype.toDecimal !== "function")
-    Object.defineProperty(String.prototype, "toDecimal", {
-      value(this: string, throwOnError: boolean = true) {
-        try {
-          return new Decimal(this);
-        } catch (e) {
-          if (throwOnError) throw e;
-          return null;
-        }
-      },
-      configurable: true,
-      writable: true,
-    });
   if (typeof String.prototype.splitOrders !== "function")
     Object.defineProperty(String.prototype, "splitOrders", {
       value(this: string, n = 3, f = n) {
         return splitOrders(this, n, f);
-      },
-      configurable: true,
-      writable: true,
-    });
-  if (typeof Number.prototype.toDecimal !== "function")
-    Object.defineProperty(Number.prototype, "toDecimal", {
-      value(this: number) {
-        return new Decimal(this);
       },
       configurable: true,
       writable: true,

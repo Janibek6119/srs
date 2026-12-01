@@ -1,5 +1,4 @@
 // TYPES HEAVILY BORROWED FROM vee-validate
-import Decimal from "decimal.js";
 import type { ZodType } from "zod";
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type Obj = Record<string | number, any>;
@@ -29,8 +28,7 @@ type PathInternalObject<TValue, TraversedTypes, First extends boolean> = {
     : `.${Key}` | `.${Key}${PathInternal<TValue[Key], TraversedTypes, false>}`;
 }[keyof TValue & string];
 /** Stop path recursion at class-backed leaves (see `Decimal`: huge `keyof` blows up `Path<T>` / tsserver). */
-type PathInternal<TValue, TraversedTypes, First extends boolean> = TValue extends
-  Primitive | BrowserNativeObject | Decimal
+type PathInternal<TValue, TraversedTypes, First extends boolean> = TValue extends Primitive | BrowserNativeObject
   ? IsAny<TValue> extends true
     ? PathInternalAny
     : never
@@ -47,8 +45,7 @@ type Path<T> = "" | (PathInternal<T, T, true> & string);
 type Errors<T> = Map<Path<T>, string>;
 type Dirty<T> = Set<Path<T>>;
 
-const isTraversable = (v: unknown): v is Obj =>
-  typeof v === "object" && v !== null && !!Object.keys(v).length && !Decimal.isDecimal(v);
+const isTraversable = (v: unknown): v is Obj => typeof v === "object" && v !== null && !!Object.keys(v).length;
 
 function makePathsDeep_member<T extends Obj>(target: T, acc: Path<T>[], prefix?: string): void {
   Object.entries(target).forEach(([k, v]) => {

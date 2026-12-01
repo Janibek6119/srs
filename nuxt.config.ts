@@ -6,6 +6,7 @@ export default defineNuxtConfig({
   modules: ["@nuxt/eslint", "@pinia/nuxt", "@vueuse/nuxt", "@nuxtjs/i18n", "pinia-plugin-persistedstate/nuxt"],
   compatibilityDate: "2025-07-15",
   devtools: { enabled: true },
+  ssr: false,
   i18n: {
     vueI18n: "i18n.config.ts",
     strategy: "no_prefix",
@@ -22,7 +23,7 @@ export default defineNuxtConfig({
   vite: {
     plugins: [tailwindcss()],
     optimizeDeps: {
-      include: ["@lucide/vue", "decimal.js", "uuid", "zod"],
+      include: ["@lucide/vue", "chart.js", "chart.js/auto", "decimal.js", "uuid", "zod"],
     },
   },
   css: ["~~/app/assets/css/main.css"],
