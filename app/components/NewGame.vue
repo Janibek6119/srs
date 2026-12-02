@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import { chineseDecks } from "~/assets/decks/zh";
 import { japaneseDecks } from "~/assets/decks/jp";
+import { cantoneseDecks } from "~/assets/decks/yue";
 
 const SPACES = [10, 30, 50, 100, 200, 300, 400];
 const languages = [
   { id: "ja", label: "Japanese", decks: japaneseDecks },
   { id: "zh", label: "Chinese", decks: chineseDecks },
+  { id: "yue", label: "Cantonese", decks: cantoneseDecks },
 ] as const;
 type Language = (typeof languages)[number];
 

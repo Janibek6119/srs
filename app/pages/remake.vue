@@ -10,6 +10,7 @@ let revealTimer: ReturnType<typeof setTimeout> | null = null;
 const ttsLangs = [
   { value: "ja-JP", label: "Japanese" },
   { value: "zh-CN", label: "Chinese (Mandarin)" },
+  { value: "zh-HK", label: "Chinese (Cantonese)" },
 ] as const;
 
 useHead({ title: "JLPT Flashcards" });
